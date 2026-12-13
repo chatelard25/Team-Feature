@@ -10,6 +10,7 @@ SIZE = 256
 
 def glcm_props(q, levels=8, d=2):
     out = {"glcm_contrast": [], "glcm_homogeneity": [], "glcm_energy": [], "glcm_correlation": []}
+    q = np.asarray(q, dtype=np.intp)  # native int size: 32-bit in the browser, 64-bit on a PC
     h, w = q.shape
     i, j = np.ogrid[:levels, :levels]
     for ang in (0, np.pi / 4, np.pi / 2, 3 * np.pi / 4):
@@ -17,7 +18,7 @@ def glcm_props(q, levels=8, d=2):
         r0, r1 = max(0, -dr), min(h, h - dr)
         c0, c1 = max(0, -dc), min(w, w - dc)
         a = q[r0:r1, c0:c1].ravel(); b = q[r0 + dr:r1 + dr, c0 + dc:c1 + dc].ravel()
-        P = np.bincount(a * levels + b, minlength=levels * levels).reshape(levels, levels).astype(float)
+        P = np.bincount((a * levels + b).astype(np.intp), minlength=levels * levels).reshape(levels, levels).astype(float)
         P = P + P.T
         P /= P.sum()
         out["glcm_contrast"].append((P * (i - j) ** 2).sum())
@@ -129,7 +130,7 @@ def scalar_features(img_full):
     c = (slice(h // 3, 2 * h // 3), slice(w // 3, 2 * w // 3))
     f["center_L_minus_all"] = L[c].mean() - L.mean()
 
-    q = (g // 32).astype(np.int64)
+    q = (g // 32).astype(np.intp)
     f.update(glcm_props(q))
 
     rg = img[..., 2].astype(float) - img[..., 1]
