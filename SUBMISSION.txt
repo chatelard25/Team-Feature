@@ -1,0 +1,11 @@
+Team name: Team Feature
+
+Project name: Can a Photo Predict How 'Liminal' a Space Feels?
+(Predicting an uneasy-space impression from interpretable image features and crowd ratings)
+
+Three-line summary:
+1. We built our own dataset of 434 indoor photos rated by 27 people (3,782 votes) on how uneasy, or 'liminal', each space feels.
+2. Darkness raises the ratings, but uniform surfaces, repeated patterns and empty space explain the feeling beyond brightness, while changing only the colors does not change it.
+3. With just 20 interpretable features and an SVR, our model holds up on photos from an unseen photographer (QWK 0.45) and agrees with the crowd better than a single rater does.
+
+GIF: static/media/teaser.gif

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a Photo Predict How 'Liminal' a Space Feels?</title>
+<meta name="claude:search" content="An academic-style project page for a machine learning course project that predicts how uneasy (liminal) an indoor space feels from a single photo. It presents a teaser animation, a three-line summary, the crowd-rated dataset, interpretable image features, an SVR model, validation results and conclusions, like a research paper homepage.">
+<meta name="description" content="Team Feature (SME3006 Machine Learning): predicting how uneasy an indoor space feels from one photo, using 3,782 human ratings, 20 interpretable image features and support vector regression.">
+<meta property="og:title" content="Can a Photo Predict How 'Liminal' a Space Feels?">
+<meta property="og:description" content="Crowd-rated dataset, 20 interpretable image features and an SVR that holds up on photos from an unseen photographer.">
+<meta property="og:image" content="static/images/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171c);--soft:light-dark(#f4f5f7,#1d222a);--ink:light-dark(#1d2330,#e7e9ee);--muted:light-dark(#5d6575,#a3aab8);--line:light-dark(#e2e5ea,#2c333d);--navy:light-dark(#1f3864,#9db7e6);--accent:#ed7d31;--btn:light-dark(#2b2f36,#e7e9ee);--btnink:light-dark(#ffffff,#14171c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}h2{font-size:28px;color:var(--navy);margin:0 0 14px}h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 14px}a{color:var(--navy)}pre{overflow-x:auto}.wrap{max-width:980px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+figure{margin:22px 0}figure img{display:block;width:100%;height:auto;border-radius:6px}figcaption{font-size:14px;color:var(--muted);margin-top:8px}.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{text-align:center;padding:54px 0 26px}
+.hero h1{font:600 clamp(32px,5vw,48px)/1.08 "Noto Serif",Georgia,serif;color:var(--ink);max-width:860px;margin:0 auto}
+.sub{font-size:19px;color:var(--muted);margin:14px auto 22px;max-width:700px}
+.team{font-size:18px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.authors{font-size:18px;margin-bottom:4px}.authors span{white-space:nowrap;margin:0 8px}
+.aff{color:var(--muted);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.btns a{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px;min-height:44px}
+.btns a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btns svg{width:17px;height:17px;fill:currentColor}
+.teaser{max-width:900px;margin:30px auto 0}.teaser img{border:1px solid var(--line)}
+</style>
+<header class="hero wrap">
+  <div class="team">Team Feature</div>
+  <h1>Can a Photo Predict How &lsquo;Liminal&rsquo; a Space Feels?</h1>
+  <p class="sub">Predicting an uneasy-space impression from interpretable image features and crowd ratings</p>
+  <div class="authors"><span>Jihyun Choi</span> <span>Jinyeol Kim</span> <span>Dongha Kang</span> <span>Minhyeok Lee</span></div>
+  <div class="aff">SME3006 Machine Learning &middot; Inha University &middot; Fall 2026</div>
+  <div class="btns">
+    <a href="static/slides.pdf"><svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7v2h3v2H8v-2h3v-2H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v10h14V5z"/></svg>Slides</a>
+    <a href="#code"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 4 12l4.6-4.6L10 8.8 6.8 12l3.2 3.2zm6.8 0L14 15.2l3.2-3.2L14 8.8l1.4-1.4L20 12z"/></svg>Code</a>
+    <a href="static/media/teaser.gif"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Teaser GIF</a>
+    <a href="#citation"><svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>Cite</a>
+  </div>
+  <figure class="teaser">
+    <img src="static/media/teaser.gif" alt="Animation: for a classroom, a hallway and a corridor, the photo, its flat empty surfaces, its edges and long lines, and the human score from 1 to 5">
+    <figcaption>From one photo to an &lsquo;unease&rsquo; score. For each photo we measure simple, interpretable properties such as flat empty surfaces, edges and long straight lines, and learn how they relate to what people feel.</figcaption>
+  </figure>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:22px;padding:12px 20px;max-width:980px;margin:0 auto;white-space:nowrap;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600}.nav a:hover{color:var(--ink)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#tldr">Summary</a><a href="#abstract">Abstract</a><a href="#data">Dataset</a><a href="#findings">Findings</a><a href="#features">Features</a><a href="#method">Method</a><a href="#results">Results</a><a href="#darkness">Darkness test</a><a href="#noise">Label noise</a><a href="#conclusion">Conclusion</a><a href="#code">Code</a><a href="#citation">Citation</a>
+</div></nav>
+
+<style>
+section{padding:46px 0 10px}
+.tldr{background:var(--soft);border-radius:10px;padding:24px 26px;margin-top:8px}
+.tldr ol{margin:0;padding-left:22px}.tldr li{margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 4px}
+.stat{border-top:3px solid var(--accent);padding-top:10px}.stat b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}.stat span{font-size:14px;color:var(--muted)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="tldr" class="wrap">
+  <h2>Summary in three lines</h2>
+  <div class="tldr"><ol>
+    <li>We built our own dataset of <b>434 indoor photos</b> rated by <b>27 people (3,782 votes)</b> on how uneasy, or &lsquo;liminal&rsquo;, each space feels.</li>
+    <li>Darkness raises the ratings, but <b>uniform surfaces, repeated patterns and empty space</b> explain the feeling beyond brightness, while changing only the colors does not change it.</li>
+    <li>With just <b>20 interpretable features and an SVR</b>, our model holds up on photos from an unseen photographer (QWK 0.45) and agrees with the crowd better than a single rater does.</li>
+  </ol></div>
+  <div class="stats">
+    <div class="stat"><b>3,782</b><span>human votes from 27 raters</span></div>
+    <div class="stat"><b>0.93</b><span>split-half reliability of the labels</span></div>
+    <div class="stat"><b>0.45</b><span>QWK on an unseen photographer (brightness only: 0.28)</span></div>
+    <div class="stat"><b>0.69 vs 0.60</b><span>model vs one rater, agreement with the crowd</span></div>
+  </div>
+</section>
+
+<style>.abs{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}.abs img{width:100%;border-radius:8px;display:block}@media(max-width:720px){.abs{grid-template-columns:minmax(0,1fr)}.abs figure{max-width:320px}}</style>
+<section id="abstract" class="wrap">
+  <h2>Abstract</h2>
+  <div class="abs">
+    <div>
+      <p>A <i>liminal space</i> is a place that feels familiar yet strangely uneasy: an empty corridor, a basement, a stairwell at night. Nothing in the scene is threatening, but many people would not want to stay there. We ask whether this impression can be predicted from a single photo, without deep learning, so that the prediction can also be explained.</p>
+      <p>Because no dataset exists for this question, we collected 354 indoor photos on campus, added 80 color-edited copies, and gathered 3,782 ratings on a 1&ndash;5 scale from 27 people. After removing each rater's personal bias, the labels are highly reliable (split-half reliability 0.93). Two findings shaped the model: very dark photos receive much higher scores, while changing only the colors of a photo leaves its score unchanged.</p>
+      <p>We describe each photo with 20 interpretable features (texture, repetition, empty area, structure, color and brightness) and compare 6 classifiers and 5 regression models on 8 feature sets. The final model, a support vector regression, keeps its agreement with humans from easy to hard tests (QWK 0.47 &rarr; 0.45 on an unseen photographer), keeps a clear signal when the darkest photos are removed, and on 45 photos rated by about 24 people it ranks photos closer to the crowd than a single rater does (0.69 vs 0.60).</p>
+    </div>
+    <figure><img src="static/images/cover.jpg" alt="A dark, empty hallway with a single door lit by a ceiling light"><figcaption>An ordinary hallway: nothing scary, yet uneasy.</figcaption></figure>
+  </div>
+</section>
+
+<section id="data" class="wrap">
+  <h2>1. Building our own labels</h2>
+  <p>Four team members photographed indoor spaces on campus (classrooms, corridors, stairwells, basements). To test the role of color, 40 photos were also recolored in two ways, a &lsquo;liminal&rsquo; and an &lsquo;everyday&rsquo; palette, with brightness and layout kept the same. In total 434 photos were rated.</p>
+  <div class="grid2">
+    <div>
+      <h3>How the labels were made</h3>
+      <ul>
+        <li><b>27 raters, 3,782 votes</b> on a 1&ndash;5 scale (1 = very comfortable, 5 = strong aversion), photos shown in random order.</li>
+        <li><b>Rater bias removed:</b> some people always rate high and some always low, so each rater's average offset was estimated (shrunk toward zero for raters with few votes) and subtracted before averaging.</li>
+        <li><b>Reliability 0.93:</b> on 45 shared photos (about 24 votes each), two random halves of the raters give almost the same averages.</li>
+        <li><b>Classes:</b> Low &lt; 1.67 (135 photos), Mid 1.67&ndash;2.33 (186), High &ge; 2.33 (113).</li>
+      </ul>
+    </div>
+    <figure><div class="fig"><img src="static/images/fig_label_histogram.png" alt="Histogram of the average score per photo, colored by Low, Mid and High"></div><figcaption>Figure 1. Average score per photo after removing rater bias.</figcaption></figure>
+  </div>
+  <style>.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}.examples figure{margin:0}.examples img{aspect-ratio:1;object-fit:cover}</style>
+  <div class="examples">
+    <figure><img src="static/images/ex_low.jpg" alt="Classroom"><figcaption><b>Low</b> &middot; average 1.3 / 5</figcaption></figure>
+    <figure><img src="static/images/ex_mid.jpg" alt="Bright hallway"><figcaption><b>Mid</b> &middot; average 2.0 / 5</figcaption></figure>
+    <figure><img src="static/images/ex_high.jpg" alt="Long empty corridor"><figcaption><b>High</b> &middot; average 3.1 / 5</figcaption></figure>
+  </div>
+</section>
+
+<style>.thumbs{display:flex;gap:10px;margin-top:10px}.thumbs img{width:31%;border-radius:6px;aspect-ratio:1;object-fit:cover}</style>
+<section id="findings" class="wrap">
+  <h2>2. Darkness raises scores, color does not</h2>
+  <p>Before modeling, we looked at what drives the ratings. The darkest quarter of photos scores much higher than the rest (2.63 vs about 1.8), and the top-rated photo (4.8 / 5) is almost completely black: for very dark photos, people partly rate darkness itself. In contrast, recoloring a photo while keeping its brightness and layout leaves its score almost unchanged (2.19, 2.14, 2.15). This is why color histograms are not part of our final feature set, and why we later test whether the model is more than a darkness detector.</p>
+  <div class="grid2">
+    <figure><div class="fig"><img src="static/images/fig_brightness_quartiles.png" alt="Bar chart: mean score by brightness quartile, darkest 2.63, others about 1.8"></div>
+      <div class="thumbs"><img src="static/images/top_dark.jpg" alt="Top-rated, almost black photo"></div>
+      <figcaption>Figure 2. Mean score by brightness quartile (real photos). Thumbnail: the top-rated photo, 4.8 / 5.</figcaption></figure>
+    <figure><div class="fig"><img src="static/images/fig_color_variants.png" alt="Bar chart: original 2.19, liminal colors 2.14, everyday colors 2.15"></div>
+      <div class="thumbs"><img src="static/images/variant_orig.jpg" alt="Original"><img src="static/images/variant_liminal.jpg" alt="Liminal-colored copy"><img src="static/images/variant_everyday.jpg" alt="Everyday-colored copy"></div>
+      <figcaption>Figure 3. The same 40 photos with only the colors changed (original / &lsquo;liminal&rsquo; / &lsquo;everyday&rsquo;).</figcaption></figure>
+  </div>
+</section>
+
+<style>.ftable{width:100%;border-collapse:collapse;font-size:15px}.ftable th,.ftable td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}.ftable th{color:var(--muted);font-weight:600}.ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}.ph p{grid-column:1/-1;margin:6px 0 0;font-weight:700;font-size:15px}</style>
+<section id="features" class="wrap">
+  <h2>3. What makes a space feel liminal?</h2>
+  <p>We turned the typical look of a liminal space into 20 numbers that a person can interpret. Structure and texture are measured on a contrast-equalized (CLAHE) gray image, so they depend less on brightness. Photos that feel liminal have <b>uniform texture, repeated patterns and large flat, empty surfaces</b>, and less fine detail and texture contrast. These links remain after the effect of brightness is removed.</p>
+  <div class="grid2">
+    <figure><div class="fig"><img src="static/images/fig_feature_correlations.png" alt="Horizontal bars: Spearman correlation of seven features with the human score, before and after removing brightness"></div><figcaption>Figure 4. Spearman correlation of each feature with the human score (blue) and after removing brightness (orange).</figcaption></figure>
+    <div>
+      <div class="ph"><p style="color:var(--accent)">Predicted High</p><img src="static/images/pred_high_1.jpg" alt="Stairwell"><img src="static/images/pred_high_2.jpg" alt="Corridor"><p style="color:#2e75b6">Predicted Low</p><img src="static/images/pred_low_1.jpg" alt="Classroom"><img src="static/images/pred_low_2.jpg" alt="Stairs with notices"></div>
+      <figcaption>All four photos have similar brightness, but the model separates them.</figcaption>
+    </div>
+  </div>
+  <div class="scroll"><table class="ftable">
+    <tr><th>Group</th><th>Features</th><th>What they capture</th></tr>
+    <tr><td>Texture (GLCM)</td><td>contrast, homogeneity, energy, correlation</td><td>rough vs smooth and uniform surfaces</td></tr>
+    <tr><td>Repetition</td><td>autocorrelation peak (FFT)</td><td>the same pattern repeating, e.g. lights or tiles</td></tr>
+    <tr><td>Emptiness &amp; detail</td><td>flat block share, high-frequency ratio, edge density</td><td>blank walls and floors vs clutter</td></tr>
+    <tr><td>Structure</td><td>straight-edge share, long-line length, vanishing point (4)</td><td>straight lines and one-point perspective, as in long corridors</td></tr>
+    <tr><td>Color</td><td>colorfulness, color variety</td><td>how vivid and varied the colors are</td></tr>
+    <tr><td>Brightness</td><td>mean lightness, lightness spread, dark-pixel share, center vs whole</td><td>how dark the space is</td></tr>
+  </table></div>
+</section>
+
+<style>.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 8px}.step{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px}.step b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="method" class="wrap">
+  <h2>4. Method: training and testing from easy to hard</h2>
+  <div class="steps">
+    <div class="step"><b>1 &middot; Input</b>20 image features, standardized (z-score)</div>
+    <div class="step"><b>2 &middot; Candidates</b>6 classifiers + 5 regressors, each on 8 feature sets</div>
+    <div class="step"><b>3 &middot; Grading</b>grouped cross-validation, 3 tests from easy to hard</div>
+    <div class="step"><b>4 &middot; Final model</b>SVR, RBF kernel (C = 1, &epsilon; = 0.2), tuned with nested CV</div>
+    <div class="step"><b>5 &middot; Output</b>score 1&ndash;5 &rarr; Low / Mid / High</div>
+  </div>
+  <p>The classifiers were logistic regression, SVM, kNN, random forest, ExtraTrees and gradient boosting. The regression models predict the 1&ndash;5 score, which keeps the order Low &lt; Mid &lt; High; predicted scores are cut into classes so that the class shares match the training data. Every number on this page is measured only on photos that were not used for training. The tests get harder: <b>Test 1</b> holds out each scene together with its color-edited copies, <b>Test 2</b> holds out whole places (approximated by blocks of 10 consecutive photos per photographer), and <b>Test 3</b> holds out one photographer at a time. Agreement is measured with quadratic weighted kappa (QWK: 0 = guessing, 1 = perfect; mixing up Low and High costs more than a one-step error).</p>
+  <figure style="max-width:780px;margin-inline:auto"><div class="fig"><img src="static/images/fig_validation.png" alt="Grouped bars: QWK for brightness only, color histograms plus SVM, and the final model across three tests"></div><figcaption>Figure 5. QWK from easy to hard tests. The final model stays stable (0.47 &rarr; 0.45), while the color-histogram model falls below the brightness-only model (0.22 vs 0.28) on an unseen photographer.</figcaption></figure>
+  <p>We also tried <b>Gaussian process regression</b> (constant &times; RBF + white-noise kernel) on the same features and grouped cross-validation. It reached the same accuracy as the SVR (macro-F1 0.52 vs 0.52), and its per-photo uncertainty followed rater disagreement only weakly (&rho; = 0.20), so we kept the simpler SVR.</p>
+</section>
+
+<style>.cm{border-collapse:collapse;font-size:15px;margin:4px 0 14px}.cm th,.cm td{border:1px solid var(--line);padding:7px 12px;text-align:center}.cm th{background:var(--soft)}.cm .d{font-weight:700;color:var(--accent)}.kv{list-style:none;padding:0;margin:0}.kv li{padding:8px 0;border-bottom:1px solid var(--line)}.kv b{font-size:22px;margin-right:8px}</style>
+<section id="results" class="wrap">
+  <h2>5. Results on an unseen photographer</h2>
+  <p>On the hardest test, predictions clearly follow the human scores. The model rarely confuses the two extremes; its main weakness is that it tends to <b>underestimate very uneasy spaces</b>, pulling them toward Mid.</p>
+  <div class="grid2">
+    <figure><div class="fig"><img src="static/images/fig_scatter.png" alt="Scatter plot of predicted vs human score for photos from unseen photographers"></div><figcaption>Figure 6. Each dot is a photo not used for training (Test 3). Dashed line: perfect prediction.</figcaption></figure>
+    <div>
+      <div class="scroll"><table class="cm" aria-label="Confusion matrix, rows true class, columns predicted class">
+        <tr><th>True \ Pred.</th><th>Low</th><th>Mid</th><th>High</th></tr>
+        <tr><th>Low</th><td class="d">46%</td><td>45%</td><td>9%</td></tr>
+        <tr><th>Mid</th><td>32%</td><td class="d">53%</td><td>16%</td></tr>
+        <tr><th>High</th><td>4%</td><td>41%</td><td class="d">56%</td></tr>
+      </table></div>
+      <ul class="kv">
+        <li><b>0.52</b>macro-F1 (guessing = 0.33)</li>
+        <li><b>0.46</b>rank correlation with human scores</li>
+        <li><b>4%</b>Low &harr; High confusion</li>
+        <li><b>41%</b>of High photos predicted as Mid</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="darkness" class="wrap">
+  <h2>6. Is the model just detecting darkness?</h2>
+  <div class="grid2">
+    <div>
+      <p>Since very dark photos receive high scores, a model could look good by detecting darkness alone. Instead of a new lighting shoot, we removed the darkest 10% and 25% of the photos and retrained every model.</p>
+      <p>Without the dark photos, the <b>brightness-only model drops to guessing</b> (0.28 &rarr; 0.06 &rarr; 0.00). Our model also drops, partly because fewer High photos remain, but it <b>keeps a clear signal</b> (0.45 &rarr; 0.32 &rarr; 0.28). Texture, repetition and emptiness carry information beyond brightness.</p>
+    </div>
+    <figure><div class="fig"><img src="static/images/fig_dark_removed.png" alt="Grouped bars: QWK of brightness-only and final model with all photos, darkest 10% removed, darkest 25% removed"></div><figcaption>Figure 7. QWK after removing the darkest photos and retraining.</figcaption></figure>
+  </div>
+</section>
+
+<section id="noise" class="wrap">
+  <h2>7. Why not higher? Mostly label noise</h2>
+  <p>People do not fully agree on how uneasy a space feels, so each label carries noise. When labels are built from fewer votes per photo, the model's agreement drops sharply (QWK 0.20 with one vote vs 0.45 with all votes). On 45 photos that about 24 people rated, where labels are clean, the model ranks photos <b>closer to the crowd than a single rater does</b>: rank agreement 0.69 vs 0.60, and QWK 0.72 vs 0.49.</p>
+  <div class="grid2">
+    <figure><div class="fig"><img src="static/images/fig_votes_curve.png" alt="Line chart: rank agreement and QWK rising as more votes per photo are used"></div><figcaption>Figure 8. Labels built from only k votes per photo.</figcaption></figure>
+    <figure><div class="fig"><img src="static/images/fig_model_vs_rater.png" alt="Grouped bars: one human rater vs our model on rank agreement, QWK and F1"></div><figcaption>Figure 9. Model vs one human rater on 45 photos with about 24 votes each.</figcaption></figure>
+  </div>
+</section>
+
+<style>.concl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:10px 0 18px}.concl div{background:var(--soft);border-radius:8px;padding:16px}.concl b{display:block;color:var(--accent);margin-bottom:4px}@media(max-width:720px){.concl{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="conclusion" class="wrap">
+  <h2>8. Conclusion</h2>
+  <p>Yes, a photo can predict how liminal a space feels. The feeling is not only about darkness: uniform surfaces, repeated patterns and empty space explain why some spaces feel uneasy, and an interpretable model built on them works on photos from a photographer it has never seen.</p>
+  <div class="concl">
+    <div><b>What</b>Predicted the uneasy, liminal impression of indoor spaces from a single photo, without deep learning.</div>
+    <div><b>How</b>3,782 crowd votes &rarr; bias-corrected labels &rarr; 20 interpretable features &rarr; SVR, graded on unseen photos.</div>
+    <div><b>Result</b>QWK 0.45 on an unseen photographer (brightness only: 0.28); closer to the crowd than a single rater.</div>
+  </div>
+  <h3>Limitations and next steps</h3>
+  <p>The photos come from four photographers on one campus (354 real photos), and places were approximated by blocks of consecutive photos. We did not photograph the same spaces under controlled lighting; as a next step, shooting the same hallway under different lighting would show exactly how much light changes the impression. More votes per photo would also raise the ceiling set by label noise.</p>
+</section>
+
+<section id="code" class="wrap">
+  <h2>Code and reproducibility</h2>
+  <p>Everything runs with Python, NumPy, pandas, OpenCV, scikit-image and scikit-learn on a laptop CPU; no deep learning or GPU is needed.</p>
+  <div class="scroll"><table class="ftable">
+    <tr><th>Step</th><th>Script</th><th>Output</th></tr>
+    <tr><td>Image features</td><td><code>features_v2.py</code></td><td>20 scalar features + texture/color histograms per photo</td></tr>
+    <tr><td>Labels</td><td><code>make_labels_round2.py</code></td><td>bias-corrected mean score, class, reliability per photo</td></tr>
+    <tr><td>Vote analysis</td><td><code>analyze_round2.py</code></td><td>rater statistics, reliability, color-variant and brightness checks</td></tr>
+    <tr><td>Models &amp; tests</td><td><code>train_round2_v2.py</code></td><td>grouped cross-validation of all models and feature sets</td></tr>
+    <tr><td>Extra experiments</td><td><code>e1_beyond_brightness.py</code>, <code>e2_votes_curve.py</code>, <code>gp_vs_svr.py</code></td><td>darkness test, label-noise curve, Gaussian process comparison</td></tr>
+    <tr><td>Figures</td><td><code>make_ppt_figures.py</code></td><td>all figures on this page</td></tr>
+  </table></div>
+</section>
+
+<style>pre{background:var(--soft);border-radius:8px;padding:16px;font-size:14px;line-height:1.5}.copy{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Noto Sans",sans-serif;cursor:pointer}.copy:focus-visible{outline:3px solid var(--accent)}</style>
+<section id="citation" class="wrap">
+  <h2>Citation</h2>
+  <button class="copy" id="copybib" type="button">Copy BibTeX</button>
+  <pre id="bib">@misc{liminal2026,
+  title  = {Can a Photo Predict How 'Liminal' a Space Feels?
+            Predicting an Uneasy-Space Impression from Interpretable Image Features},
+  author = {Choi, Jihyun and Kim, Jinyeol and Kang, Dongha and Lee, Minhyeok},
+  note   = {Team Feature, SME3006 Machine Learning term project, Inha University},
+  year   = {2026}
+}</pre>
+</section>
+
+<style>footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:14px;text-align:center}</style>
+<footer><div class="wrap">Team Feature &middot; SME3006 Machine Learning, Inha University, 2026. Thanks to everyone who rated our photos.</div></footer>
+
+<script>
+{
+  const b = document.getElementById('copybib');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('bib').textContent); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select the text to copy'; }
+    setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
