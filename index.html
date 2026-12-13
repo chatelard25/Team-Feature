@@ -48,6 +48,7 @@ figure{margin:22px 0}figure img{display:block;width:100%;height:auto;border-radi
     <a href="static/slides.pdf"><svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7v2h3v2H8v-2h3v-2H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v10h14V5z"/></svg>Slides</a>
     <a href="#code"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 4 12l4.6-4.6L10 8.8 6.8 12l3.2 3.2zm6.8 0L14 15.2l3.2-3.2L14 8.8l1.4-1.4L20 12z"/></svg>Code</a>
     <a href="static/media/teaser.gif"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Teaser GIF</a>
+    <a href="#demo"><svg viewBox="0 0 24 24"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 12v2h12v-3l-3-3-4 4-2-2zm3-9a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>Demo</a>
     <a href="#citation"><svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>Cite</a>
   </div>
   <figure class="teaser">
@@ -63,7 +64,7 @@ figure{margin:22px 0}figure img{display:block;width:100%;height:auto;border-radi
 @media(max-width:900px){.nav{position:static}}
 </style>
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#tldr">Summary</a><a href="#abstract">Abstract</a><a href="#data">Dataset</a><a href="#findings">Findings</a><a href="#features">Features</a><a href="#method">Method</a><a href="#results">Results</a><a href="#darkness">Darkness test</a><a href="#noise">Label noise</a><a href="#conclusion">Conclusion</a><a href="#code">Code</a><a href="#citation">Citation</a>
+  <a href="#tldr">Summary</a><a href="#demo">Demo</a><a href="#abstract">Abstract</a><a href="#data">Dataset</a><a href="#findings">Findings</a><a href="#features">Features</a><a href="#method">Method</a><a href="#results">Results</a><a href="#darkness">Darkness test</a><a href="#noise">Label noise</a><a href="#conclusion">Conclusion</a><a href="#code">Code</a><a href="#citation">Citation</a>
 </div></nav>
 
 <style>
@@ -86,6 +87,57 @@ section{padding:46px 0 10px}
     <div class="stat"><b>0.93</b><span>split-half reliability of the labels</span></div>
     <div class="stat"><b>0.45</b><span>QWK on an unseen photographer (brightness only: 0.28)</span></div>
     <div class="stat"><b>0.69 vs 0.60</b><span>model vs one rater, agreement with the crowd</span></div>
+  </div>
+</section>
+
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;background:var(--soft);border-radius:12px;padding:22px}
+@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}}
+.drop{border:2px dashed var(--line);border-radius:10px;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:var(--bg);overflow:hidden}
+.drop img{max-width:100%;max-height:340px;border-radius:6px;display:block}
+.drop.over{border-color:var(--accent)}
+.pick{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--btn);color:var(--btnink);font:600 15px "Noto Sans",sans-serif;cursor:pointer;border:0}
+.pick:focus-within,.pick:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.samples button{border:2px solid transparent;padding:0;border-radius:8px;cursor:pointer;background:none;width:64px;height:64px;overflow:hidden}
+.samples button:focus-visible,.samples button:hover{border-color:var(--accent)}
+.samples img{width:100%;height:100%;object-fit:cover;display:block}
+#dstatus{font-size:15px;color:var(--muted);min-height:24px;margin:10px 0}
+#dscore{font-size:40px;font-weight:700;line-height:1.1}#dcls{font-size:22px;font-weight:700}
+.sbar{position:relative;height:14px;border-radius:7px;overflow:hidden;display:flex;margin:18px 0 6px}
+.sbar i{display:block;height:100%}.sticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.mark{position:relative;height:16px}.mark b{position:absolute;top:0;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--ink);transform:translateX(-8px);transition:left .4s}
+.pct{margin-top:18px}.pct div{margin:9px 0;font-size:14px}.pct .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}.pct .bar i{display:block;height:100%;background:var(--navy)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+</style>
+<section id="demo" class="wrap">
+  <h2>Try it yourself</h2>
+  <p>Upload a photo of an indoor space, or pick one of ours. Our final model (20 features + SVR, trained on all 434 photos) runs entirely in your browser with Python and OpenCV; the photo is never uploaded anywhere.</p>
+  <div class="demo">
+    <div>
+      <div class="drop" id="drop"><div id="dhint">Drop a photo here<br>or use the button below</div></div>
+      <div style="margin-top:12px"><label class="pick">Choose a photo<input type="file" id="file" accept="image/*"></label></div>
+      <div class="samples" id="samples" aria-label="Sample photos">
+        <button type="button" data-src="static/images/ex_low.jpg" aria-label="Sample: classroom"><img src="static/images/ex_low.jpg" alt=""></button>
+        <button type="button" data-src="static/images/ex_mid.jpg" aria-label="Sample: bright hallway"><img src="static/images/ex_mid.jpg" alt=""></button>
+        <button type="button" data-src="static/images/cover.jpg" aria-label="Sample: dark hallway door"><img src="static/images/cover.jpg" alt=""></button>
+        <button type="button" data-src="static/images/top_dark.jpg" aria-label="Sample: very dark room"><img src="static/images/top_dark.jpg" alt=""></button>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <div id="dstatus">The first run loads Python in your browser (about 20&ndash;40 seconds); after that each photo takes a second.</div>
+      <div id="dres" hidden>
+        <div><span id="dscore">&ndash;</span> <span style="color:var(--muted)">/ 5</span></div>
+        <div id="dcls">&ndash;</div>
+        <div class="sbar"><i id="zlow" style="width:19%;background:#2e75b6"></i><i id="zmid" style="width:10%;background:#a5a5a5"></i><i style="flex:1;background:var(--accent)"></i></div>
+        <div class="mark"><b id="dmark" style="left:0"></b></div>
+        <div class="sticks"><span>1 calm</span><span>2</span><span>3</span><span>4</span><span>5 uneasy</span></div>
+        <div class="pct" id="dpct"></div>
+      </div>
+      <p class="note">For fun and for learning: the model was trained on 434 photos of one campus, so it may be wrong on very different photos (outdoor scenes, people, close-ups).</p>
+    </div>
   </div>
 </section>
 
@@ -243,6 +295,7 @@ section{padding:46px 0 10px}
     <tr><td>Models &amp; tests</td><td><code>train_round2_v2.py</code></td><td>grouped cross-validation of all models and feature sets</td></tr>
     <tr><td>Extra experiments</td><td><code>e1_beyond_brightness.py</code>, <code>e2_votes_curve.py</code>, <code>gp_vs_svr.py</code></td><td>darkness test, label-noise curve, Gaussian process comparison</td></tr>
     <tr><td>Figures</td><td><code>make_ppt_figures.py</code></td><td>all figures on this page</td></tr>
+    <tr><td>Web demo</td><td><code>static/demo/liminal_demo.py</code>, <code>model.json</code></td><td>the same 20 features and the final SVR, run in the browser with Pyodide</td></tr>
   </table></div>
 </section>
 
@@ -269,6 +322,93 @@ section{padding:46px 0 10px}
     try { await navigator.clipboard.writeText(document.getElementById('bib').textContent); b.textContent = 'Copied'; }
     catch (e) { b.textContent = 'Select the text to copy'; }
     setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 2000);
+  });
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const status = (t) => { $('dstatus').textContent = t; };
+  const NAMES = { flat_block_share: 'Flat, empty surfaces', repetition_peak: 'Repeated patterns', glcm_energy: 'Uniform texture', edge_density: 'Edges and clutter', B_Lmean: 'Brightness' };
+  let ready = null, busy = false;
+
+  function boot() {
+    if (ready) return ready;
+    ready = (async () => {
+      if (typeof loadPyodide !== 'function') throw new Error('Python runtime could not be loaded');
+      status('Loading Python in your browser… (first time only)');
+      const py = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' });
+      status('Loading NumPy and OpenCV…');
+      await py.loadPackage(['numpy', 'opencv-python']);
+      status('Loading our model…');
+      const [code, model] = await Promise.all([
+        fetch('static/demo/liminal_demo.py').then((r) => r.text()),
+        fetch('static/demo/model.json').then((r) => r.text()),
+      ]);
+      py.runPython(code);
+      py.globals.get('load_model')(model);
+      return py;
+    })();
+    ready.catch(() => { ready = null; });
+    return ready;
+  }
+
+  async function analyse(bitmap, previewSrc) {
+    if (busy) return; busy = true;
+    try {
+      $('drop').innerHTML = '';
+      const im = document.createElement('img'); im.src = previewSrc; im.alt = 'Your photo'; $('drop').appendChild(im);
+      const py = await boot();
+      status('Measuring the 20 features…');
+      await new Promise((r) => setTimeout(r, 30));
+      const k = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
+      const w = Math.round(bitmap.width * k), h = Math.round(bitmap.height * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.drawImage(bitmap, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const out = JSON.parse(py.globals.get('predict_rgba')(new Uint8Array(data.buffer), w, h));
+      show(out);
+      status('Done. Try another photo.');
+    } catch (e) {
+      status('Sorry, this did not work here (' + (e && e.message ? e.message : e) + '). Try a JPEG or PNG photo, or another browser.');
+    } finally { busy = false; }
+  }
+
+  function show(o) {
+    $('dres').hidden = false;
+    const sc = Math.max(1, Math.min(5, o.score));
+    $('dscore').textContent = o.score.toFixed(2);
+    $('dcls').textContent = o.cls === 'High' ? 'High – feels liminal' : o.cls === 'Mid' ? 'Mid – a little uneasy' : 'Low – feels comfortable';
+    $('dcls').style.color = o.cls === 'High' ? 'var(--accent)' : o.cls === 'Mid' ? 'var(--muted)' : '#2e75b6';
+    $('dmark').style.left = ((sc - 1) / 4 * 100) + '%';
+    if (o.cuts) { $('zlow').style.width = ((o.cuts[0] - 1) / 4 * 100) + '%'; $('zmid').style.width = ((o.cuts[1] - o.cuts[0]) / 4 * 100) + '%'; }
+    $('dpct').innerHTML = '<div style="font-weight:600">Compared with our 354 photos</div>' + Object.keys(NAMES).map((k) => {
+      const p = Math.round(o.pct[k] * 100);
+      return '<div>' + NAMES[k] + ': higher than ' + p + '% of our photos<div class="bar"><i style="width:' + p + '%"></i></div></div>';
+    }).join('');
+  }
+
+  async function fromFile(file) {
+    if (!file || !file.type.startsWith('image/')) { status('Please choose an image file.'); return; }
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      analyse(bmp, URL.createObjectURL(file));
+    } catch (e) { status('This image format cannot be read by your browser. Try a JPEG or PNG.'); }
+  }
+
+  $('file').addEventListener('change', (e) => fromFile(e.target.files[0]));
+  const drop = $('drop');
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); fromFile(e.dataTransfer.files[0]); });
+  $('samples').addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    try {
+      const blob = await fetch(b.dataset.src).then((r) => r.blob());
+      analyse(await createImageBitmap(blob), b.dataset.src);
+    } catch (err) { status('Could not load the sample photo.'); }
   });
 }
 </script>
